@@ -31,7 +31,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 sm:py-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
           <div>
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-line bg-panel px-3 py-1 text-xs text-muted">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" /> Free while in beta
+              <span className="h-1.5 w-1.5 rounded-full bg-accent" /> Replay real market history
             </div>
             <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
               Prove your strategy on <span className="text-accent">real market history</span> before you risk a cent.

@@ -17,9 +17,24 @@ export const BINANCE_SYMBOLS = [
   { symbol: "DOGEUSDT", label: "Dogecoin / USDT" },
   { symbol: "PAXGUSDT", label: "PAX Gold (gold-backed) / USDT" },
   { symbol: "EURUSDT", label: "Euro / USDT" },
+  { symbol: "AVAXUSDT", label: "Avalanche / USDT" },
+  { symbol: "DOTUSDT", label: "Polkadot / USDT" },
+  { symbol: "LINKUSDT", label: "Chainlink / USDT" },
+  { symbol: "LTCUSDT", label: "Litecoin / USDT" },
+  { symbol: "TRXUSDT", label: "TRON / USDT" },
+  { symbol: "BCHUSDT", label: "Bitcoin Cash / USDT" },
+  { symbol: "ATOMUSDT", label: "Cosmos / USDT" },
+  { symbol: "NEARUSDT", label: "NEAR / USDT" },
+  { symbol: "UNIUSDT", label: "Uniswap / USDT" },
+  { symbol: "AAVEUSDT", label: "Aave / USDT" },
+  { symbol: "SUIUSDT", label: "Sui / USDT" },
+  { symbol: "TONUSDT", label: "Toncoin / USDT" },
+  { symbol: "SHIBUSDT", label: "Shiba Inu / USDT" },
+  { symbol: "PEPEUSDT", label: "Pepe / USDT" },
+  { symbol: "ETHBTC", label: "Ethereum / Bitcoin" },
 ] as const;
 
-export const BINANCE_INTERVALS = ["15m", "1h", "4h", "1d"] as const;
+export const BINANCE_INTERVALS = ["1m", "5m", "15m", "30m", "1h", "2h", "4h", "12h", "1d", "1w"] as const;
 export type BinanceInterval = (typeof BINANCE_INTERVALS)[number];
 
 export const MAX_BARS = 5000;
@@ -46,7 +61,7 @@ export function parseKlines(raw: RawKline[]): Bar[] {
 }
 
 /**
- * Most recent `bars` closed candles, paging backwards 1000 at a time.
+ * The `bars` closed candles ending at `end` (default: now), paging backwards 1000 at a time.
  * The still-forming candle is dropped so backtests only see final values.
  */
 export async function fetchBinanceKlines(
@@ -55,11 +70,12 @@ export async function fetchBinanceKlines(
   bars: number,
   fetchImpl: typeof fetch = fetch,
   now = Date.now(),
+  end?: number,
 ): Promise<Bar[]> {
   if (!isBinanceSymbol(symbol)) throw new Error(`Unsupported symbol ${symbol}`);
   const want = Math.min(Math.max(Math.floor(bars), 50), MAX_BARS);
   let out: Bar[] = [];
-  let endTime: number | undefined;
+  let endTime: number | undefined = end;
   while (out.length < want + 1) {
     const limit = Math.min(PAGE, want + 1 - out.length);
     const url = `${BINANCE_BASE}/api/v3/klines?symbol=${symbol}&interval=${interval}&limit=${limit}${endTime ? `&endTime=${endTime}` : ""}`;
@@ -77,5 +93,6 @@ export async function fetchBinanceKlines(
 }
 
 export function intervalMs(i: BinanceInterval): number {
-  return { "15m": 900_000, "1h": 3_600_000, "4h": 14_400_000, "1d": 86_400_000 }[i];
+  const M = 60_000;
+  return { "1m": M, "5m": 5 * M, "15m": 15 * M, "30m": 30 * M, "1h": 60 * M, "2h": 120 * M, "4h": 240 * M, "12h": 720 * M, "1d": 1440 * M, "1w": 10080 * M }[i];
 }

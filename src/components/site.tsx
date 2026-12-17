@@ -36,7 +36,7 @@ export function CtaBand({ title = "Your next idea deserves a fair test.", sub = 
         </div>
         <div className="flex shrink-0 gap-3">
           <Link href="/strategy-lab" className="rounded-md bg-accent px-4 py-2.5 font-medium text-bg hover:opacity-90">Start backtesting</Link>
-          <Link href="/pricing" className="rounded-md border border-line px-4 py-2.5 hover:border-text/40">See pricing</Link>
+          <Link href="/chart" className="rounded-md border border-line px-4 py-2.5 hover:border-text/40">Open chart replay</Link>
         </div>
       </div>
     </div>

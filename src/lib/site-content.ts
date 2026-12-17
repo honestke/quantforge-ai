@@ -48,17 +48,22 @@ export const FEATURES: Feature[] = [
     id: "replay",
     name: "Chart replay",
     tagline: "Go back to any date and trade the chart candle by candle.",
-    status: "planned",
-    href: "/strategy-lab",
-    points: ["Play, pause and step through history", "Place trades with stop-loss and take-profit as price unfolds", "Drawing tools and more indicators on the chart"],
+    status: "live",
+    href: "/chart",
+    points: [
+      "Pick any date and the chart is cut there, so you never see what comes next",
+      "Play, pause, step one candle, and five speeds; keyboard shortcuts",
+      "Buy or sell with stop-loss and take-profit; size by units or by risk %",
+      "13 drawing tools, 27 indicators and 10 timeframes from 1 minute to weekly",
+    ],
   },
   {
     id: "journal",
     name: "Trading journal",
     tagline: "A record of every trade, so you learn what your strategy really does.",
-    status: "planned",
-    href: "/workspace",
-    points: ["Entries, exits, notes and tags for each trade", "Stats by day, session and setup", "Win rate, drawdown and expectancy over time"],
+    status: "live",
+    href: "/journal",
+    points: ["Every replay trade with entry, exit, result and R multiple", "Your notes and tags on each trade, with filters", "Win rate, profit factor, expectancy, drawdown and results by weekday"],
   },
   {
     id: "scripts",
@@ -90,9 +95,5 @@ export const FAQ: { q: string; a: string }[] = [
   {
     q: "Can I use my own Pine Script?",
     a: "Not yet. Running your own Pine Script strategies is on the way, starting with the most-used parts of the language.",
-  },
-  {
-    q: "What does it cost?",
-    a: "Payments are not switched on yet. While QuantForge is in beta, everything in the app is free to use. The pricing page shows the planned plans.",
   },
 ];

@@ -3,7 +3,6 @@ import Link from "next/link";
 
 const LINKS = [
   { href: "/features", label: "Features" },
-  { href: "/pricing", label: "Pricing" },
   { href: "/faq", label: "FAQ" },
   { href: "/about", label: "About" },
 ];
@@ -29,7 +28,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
           </nav>
           <div className="ml-auto flex items-center gap-3 text-sm">
             <Link href="/login" className="hidden text-muted hover:text-text sm:inline">Sign in</Link>
-            <Link href="/strategy-lab" className="rounded-md bg-accent px-3.5 py-2 font-medium text-bg hover:opacity-90">Open the app</Link>
+            <Link href="/chart" className="rounded-md bg-accent px-3.5 py-2 font-medium text-bg hover:opacity-90">Open the app</Link>
             <details className="relative md:hidden">
               <summary className="cursor-pointer list-none rounded-md border border-line px-2.5 py-1.5 text-muted" aria-label="Menu">☰</summary>
               <div className="absolute right-0 mt-2 w-44 rounded-md border border-line bg-panel p-2 shadow-xl">
@@ -54,7 +53,8 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
             <div className="mb-2 font-medium">Product</div>
             <ul className="space-y-1.5 text-muted">
               <li><Link href="/features" className="hover:text-text">Features</Link></li>
-              <li><Link href="/pricing" className="hover:text-text">Pricing</Link></li>
+              <li><Link href="/chart" className="hover:text-text">Chart & Replay</Link></li>
+              <li><Link href="/journal" className="hover:text-text">Journal</Link></li>
               <li><Link href="/strategy-lab" className="hover:text-text">Strategy Lab</Link></li>
               <li><Link href="/dashboard" className="hover:text-text">Dashboard</Link></li>
             </ul>

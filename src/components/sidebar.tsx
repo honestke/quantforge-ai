@@ -5,8 +5,10 @@ import { usePathname } from "next/navigation";
 
 const NAV: { href: string; label: string; status?: "planned" }[] = [
   { href: "/dashboard", label: "Dashboard" },
+  { href: "/chart", label: "Chart & Replay" },
+  { href: "/journal", label: "Journal" },
   { href: "/strategy-lab", label: "Strategy Lab" },
-  { href: "/workspace", label: "Workspace" },
+  { href: "/workspace", label: "Saved backtests" },
 ];
 
 export function Sidebar() {
@@ -35,7 +37,6 @@ export function Sidebar() {
         })}
       </nav>
       <div className="flex gap-4 border-t border-line px-5 py-3 text-xs text-muted">
-        <Link href="/pricing" className="hover:text-text">Plans</Link>
         <Link href="/login" className="hover:text-text">Account</Link>
         <Link href="/" className="hover:text-text">Website</Link>
       </div>

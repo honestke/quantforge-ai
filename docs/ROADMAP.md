@@ -1,0 +1,20 @@
+# Roadmap
+
+| Stage | Scope | Status |
+| --- | --- | --- |
+| 1 | Strategy Lab, backtesting, optimisation, walk-forward | **Engine done.** Next: Pine Script import (parser for a supported subset), Python strategies run in a sandboxed worker, real historical data |
+| 2 | MT5 integration and forward testing | Client and protocol designed. Next: bridge EA, bridge service, forward-test scheduler |
+| 3 | Paper trading and robot management | Paper broker, risk engine and lifecycle done. Next: persistence, workers, execution logs, notifications |
+| 4 | Community and marketplace | Scoped (see app pages). Needs database, auth, payments and licensing |
+| 5 | Economic calendar and news | Model, filters and rules done. Next: licensed calendar feed, historical events for backtests |
+| 6 | AI research assistant | Not started. Must cite sources and label interpretation |
+| 7 | Copy trading and authorised execution | Sizing logic done. Gated on legal review |
+| 8 | Quantum Lab | QUBO and classical benchmarks done. Next: Qiskit Runtime / Braket connectors run from a Python worker |
+
+## Cross-cutting work, next
+
+- Auth and accounts (users, teams, roles)
+- Postgres schema and audit log
+- Billing (plans in `src/lib/plans.ts`)
+- Encrypted secrets storage
+- Dashboard widget customisation

@@ -1,0 +1,46 @@
+# QuantForge AI
+
+A unified quantitative trading platform. Traders write a strategy, backtest it, optimise it, check it with walk-forward analysis, forward-test it, run it on a paper account, and connect it to their own broker account. They keep control of the account and the money throughout.
+
+> Trading involves substantial risk of loss. Nothing in this software is investment advice.
+
+## What works today
+
+| Module | Status | Where |
+| --- | --- | --- |
+| Strategy Lab: three strategies, parameter controls | Working | `src/app/strategy-lab`, `src/lib/backtest/strategies.ts` |
+| Backtesting engine: next-bar fills, spread, slippage, commission, ATR stops, take-profit | Working | `src/lib/backtest/engine.ts` |
+| Grid optimisation (risk-adjusted objective) and walk-forward analysis | Working | `src/lib/backtest/optimize.ts` |
+| Pre-trade risk engine: daily loss, drawdown, risk per trade, size, open positions, instruments, sessions, kill switch | Working | `src/lib/risk/engine.ts` |
+| Deployment lifecycle: draft → backtest → forward test → paper → live, explicit authorisation, emergency stop | Working | `src/lib/execution/deployment.ts` |
+| Paper broker: market orders, SL/TP, margin, idempotent order IDs | Working | `src/lib/brokers/paper.ts` |
+| Broker capability matrix | Working | `src/lib/brokers/capabilities.ts`, [docs/CAPABILITIES.md](docs/CAPABILITIES.md) |
+| MT5 bridge client | Client written; bridge service and EA not built | `src/lib/brokers/mt5-bridge.ts`, [docs/MT5_BRIDGE.md](docs/MT5_BRIDGE.md) |
+| Economic calendar model, filters, surprise, timezone display | Working on sample data | `src/lib/news/calendar.ts` |
+| News-aware trading rules (block, pause, reduce size, close), applied in backtests | Working | `src/lib/news/calendar.ts` |
+| Copy-trading follower sizing (fixed, proportional, risk-based, allocation cap) | Working | `src/lib/copy/sizing.ts` |
+| Performance evidence levels, risk-adjusted ranking, locked verified records | Working | `src/lib/performance/verification.ts` |
+| Quantum Lab: QUBO portfolio selection; exact, greedy and simulated-annealing solvers | Working, classical hardware only | `src/lib/quantum/portfolio.ts` |
+| Community, Marketplace, AI news assistant, billing, accounts | Planned | [docs/ROADMAP.md](docs/ROADMAP.md) |
+
+All market data in the app is **synthetic** (seeded random walk) and all calendar events are **samples**. The UI labels them that way. Licensed data feeds come next.
+
+## Run it
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm test           # engine tests (vitest)
+npm run typecheck
+npm run build
+```
+
+Built with Next.js 16 (App Router, Cache Components), React 19, TypeScript and Tailwind CSS 4.
+
+## Documentation
+
+- [Architecture](docs/ARCHITECTURE.md)
+- [Broker capability matrix](docs/CAPABILITIES.md)
+- [MT5 bridge design](docs/MT5_BRIDGE.md)
+- [Compliance and safety principles](docs/COMPLIANCE.md)
+- [Roadmap](docs/ROADMAP.md)

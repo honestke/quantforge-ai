@@ -40,10 +40,10 @@ export const INTEGRATIONS: PlatformIntegration[] = [
     id: "mt5",
     name: "MetaTrader 5",
     status: "bridge-required",
-    authMethod: "User installs the QuantForge Bridge EA in their own MT5 terminal; EA authenticates to QuantForge with a revocable per-device token. No broker password is sent to QuantForge.",
+    authMethod: "User attaches the QuantForge Bridge EA in their own MT5 terminal and enters a one-time pairing code; the EA then uses a revocable per-terminal token. No broker password is sent to QuantForge.",
     architecture:
-      "MT5 terminal (user's PC or VPS) → QuantForge Bridge EA (MQL5, WebRequest/WebSocket) → QuantForge bridge API. The EA pulls signed instructions and pushes account state. The MetaTrader5 Python package only talks to a terminal on the same Windows machine, so it is not used as a remote connector.",
-    notes: "Client code in src/lib/brokers/mt5-bridge.ts. The EA itself is specified in docs/MT5_BRIDGE.md and is not yet written.",
+      "MT5 terminal (user's PC or VPS) → QuantForge Bridge EA (MQL5, outbound HTTPS polling) → bridge service → platform. The EA pushes account state every 2 s and executes queued instructions with expiry and exactly-once safeguards. The MetaTrader5 Python package only talks to a terminal on the same Windows machine, so it is not used as a remote connector.",
+    notes: "EA (mql5/Experts/QuantForgeBridge.mq5), bridge service (bridge/) and client are built and tested end to end against a simulated EA. The EA has not yet been compiled or run in a real terminal; needs a deployed bridge on HTTPS.",
     capabilities: {
       "account.read": "supported",
       "positions.read": "supported",

@@ -15,7 +15,7 @@ A unified quantitative trading platform. Traders write a strategy, backtest it, 
 | Deployment lifecycle: draft → backtest → forward test → paper → live, explicit authorisation, emergency stop | Working | `src/lib/execution/deployment.ts` |
 | Paper broker: market orders, SL/TP, margin, idempotent order IDs | Working | `src/lib/brokers/paper.ts` |
 | Broker capability matrix | Working | `src/lib/brokers/capabilities.ts`, [docs/CAPABILITIES.md](docs/CAPABILITIES.md) |
-| MT5 bridge client | Client written; bridge service and EA not built | `src/lib/brokers/mt5-bridge.ts`, [docs/MT5_BRIDGE.md](docs/MT5_BRIDGE.md) |
+| MT5 bridge: EA, bridge service, platform client (pairing, sync, orders, SL/TP, close, history, revocation) | Built and tested against a simulated EA; EA not yet compiled in a real terminal | `mql5/Experts/QuantForgeBridge.mq5`, `bridge/`, `src/lib/brokers/mt5-bridge.ts`, [docs/MT5_BRIDGE.md](docs/MT5_BRIDGE.md) |
 | Economic calendar model, filters, surprise, timezone display | Working on sample data | `src/lib/news/calendar.ts` |
 | News-aware trading rules (block, pause, reduce size, close), applied in backtests | Working | `src/lib/news/calendar.ts` |
 | Copy-trading follower sizing (fixed, proportional, risk-based, allocation cap) | Working | `src/lib/copy/sizing.ts` |
@@ -30,7 +30,8 @@ All market data in the app is **synthetic** (seeded random walk) and all calenda
 ```bash
 npm install
 npm run dev        # http://localhost:3000
-npm test           # engine tests (vitest)
+npm test           # engine and bridge tests (vitest)
+BRIDGE_ADMIN_TOKEN=<secret> npm run bridge   # MT5 bridge service on :8787
 npm run typecheck
 npm run build
 ```

@@ -34,6 +34,14 @@ const STEPS = [
   "View your account information",
 ];
 
+const MT5_STEPS = [
+  "Create a pairing code in QuantForge. It works once and lasts 10 minutes.",
+  "Download QuantForgeBridge.mq5, put it in MQL5/Experts (File → Open Data Folder) and compile it in MetaEditor.",
+  "In MT5, go to Tools → Options → Expert Advisors. Allow algorithmic trading and allow WebRequest for the QuantForge bridge URL.",
+  "Attach the EA to any one chart, then enter the bridge URL and your pairing code.",
+  "Your account appears here within seconds. Revoke it here at any time, or remove the EA from the chart.",
+];
+
 export default function Page() {
   return (
     <div className="space-y-4">
@@ -52,6 +60,22 @@ export default function Page() {
           </ol>
         </Card>
       </div>
+
+      <Card title="Connect MetaTrader 5" right={<Badge color="blue">Bridge EA</Badge>}>
+        <div className="grid gap-4 md:grid-cols-2">
+          <ol className="space-y-2 text-sm">
+            {MT5_STEPS.map((s, i) => (
+              <li key={i} className="flex gap-2"><span className="num text-muted">{i + 1}.</span><span>{s}</span></li>
+            ))}
+          </ol>
+          <div className="space-y-2 text-xs text-muted">
+            <p><span className="text-text">Your password stays in MT5.</span> The EA only makes outbound HTTPS requests, and QuantForge holds a revocable token for this one terminal.</p>
+            <p><span className="text-text">Limits in the terminal too:</span> maximum lots, allowed symbols, report-only mode, and by default no changes to positions QuantForge did not open.</p>
+            <p><span className="text-text">Fails safe:</span> if the connection drops, no new instructions run, and your stop-loss and take-profit stay with the broker.</p>
+            <Notice tone="blue">Pairing codes are created here once accounts and a deployed bridge are connected. Until then, run the bridge yourself (see docs/MT5_BRIDGE.md).</Notice>
+          </div>
+        </div>
+      </Card>
 
       <Card title="Capability matrix">
         <div className="overflow-x-auto">

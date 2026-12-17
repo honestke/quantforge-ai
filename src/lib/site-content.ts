@@ -9,7 +9,7 @@ export interface Feature {
   points: string[];
 }
 
-/** Product modules as described on the public site. Status must match what the app really does. */
+/** Product features as described on the public site. Status must match what the app really does. */
 export const FEATURES: Feature[] = [
   {
     id: "backtesting",
@@ -18,10 +18,10 @@ export const FEATURES: Feature[] = [
     status: "live",
     href: "/strategy-lab",
     points: [
-      "Real spot candles for BTC, ETH, SOL and six more markets, 15-minute to daily, up to 5,000 bars",
+      "Real candles for BTC, ETH, SOL and six more markets, 15-minute to daily, up to 5,000 bars",
       "Fees, spread and slippage on every fill; trades fill at the next bar's open",
       "Candlestick chart with every entry and exit marked, plus a buy-and-hold benchmark",
-      "Moving-average crossover, RSI mean reversion and breakout strategies, with live parameter sliders",
+      "Moving-average crossover, RSI mean reversion and breakout strategies, with live sliders",
     ],
   },
   {
@@ -33,7 +33,7 @@ export const FEATURES: Feature[] = [
     points: [
       "Grid search across every parameter combination",
       "Walk-forward testing: tune on one window, test on the next, repeat",
-      "Ranks by risk-adjusted return and ignores runs with too few trades",
+      "Ignores runs with too few trades to mean anything",
     ],
   },
   {
@@ -42,100 +42,38 @@ export const FEATURES: Feature[] = [
     tagline: "Keep every test you run, and reopen it in one click.",
     status: "live",
     href: "/workspace",
-    points: [
-      "Save the full setup and results of any backtest",
-      "Reopen it in the lab to rerun it on current data",
-      "Saved results are a fixed record: they cannot be edited afterwards",
-    ],
+    points: ["Save the full setup and results of any backtest", "Reopen it in the lab to rerun it on current data", "Saved results are a fixed record and cannot be edited"],
   },
   {
-    id: "robots",
-    name: "Robots with hard risk limits",
-    tagline: "A strategy earns its way to live trading.",
-    status: "partial",
-    href: "/robots",
-    points: [
-      "Lifecycle: backtest, then forward test, then paper, then live",
-      "Live trading stays locked until a strategy has 30+ backtest trades and 14+ days of forward testing",
-      "Risk engine checks every order against size, open-position, per-trade risk, daily-loss and drawdown limits",
-      "One emergency stop halts everything",
-    ],
-  },
-  {
-    id: "brokers",
-    name: "Connect your broker",
-    tagline: "Your money stays in your account. We can never withdraw it.",
-    status: "partial",
-    href: "/brokers",
-    points: [
-      "Built-in paper account for practice with live-moving prices",
-      "MetaTrader 5 via our bridge Expert Advisor (in testing)",
-      "cTrader, Interactive Brokers, Binance and Bybit are on the roadmap",
-      "Withdrawals and transfers are blocked in code, not just by policy",
-    ],
-  },
-  {
-    id: "news",
-    name: "News-aware trading",
-    tagline: "Stay out of the market when big news hits.",
-    status: "partial",
-    href: "/news",
-    points: [
-      "Economic calendar view with impact, forecast and surprise",
-      "Rules that block new entries around high-impact events",
-      "Live calendar feed needs a licensed data source and is coming; the demo uses sample events",
-    ],
-  },
-  {
-    id: "copy",
-    name: "Copy trading",
-    tagline: "Follow a strategy on your own terms.",
-    status: "partial",
-    href: "/copy-trading",
-    points: [
-      "Follower-side sizing: fixed, proportional to equity, or by risk",
-      "Your own caps on size and open positions",
-      "Signal sharing between accounts is coming",
-    ],
-  },
-  {
-    id: "verification",
-    name: "Verified performance",
-    tagline: "Know whether a track record is backtested, simulated or real.",
-    status: "live",
-    href: "/verification",
-    points: [
-      "Every result is labelled: backtested, forward-tested, demo or broker-verified",
-      "Broker-verified records cannot be edited",
-      "Rankings weigh drawdown and history length, not just returns",
-    ],
-  },
-  {
-    id: "quantum",
-    name: "Quantum Lab",
-    tagline: "Portfolio selection framed as an optimisation problem, honestly benchmarked.",
-    status: "live",
-    href: "/quantum",
-    points: [
-      "Pick assets by return, risk and correlation as a QUBO problem",
-      "Solved exactly, greedily and by simulated annealing, and compared",
-      "Runs on classical hardware today; no quantum advantage is claimed",
-    ],
-  },
-  {
-    id: "community",
-    name: "Community and marketplace",
-    tagline: "Share ideas, publish tools, and sell strategies.",
+    id: "replay",
+    name: "Chart replay",
+    tagline: "Go back to any date and trade the chart candle by candle.",
     status: "planned",
-    href: "/community",
-    points: ["Forum and groups with moderation", "Free and paid strategies, indicators and robots", "Licence management for sellers"],
+    href: "/strategy-lab",
+    points: ["Play, pause and step through history", "Place trades with stop-loss and take-profit as price unfolds", "Drawing tools and more indicators on the chart"],
+  },
+  {
+    id: "journal",
+    name: "Trading journal",
+    tagline: "A record of every trade, so you learn what your strategy really does.",
+    status: "planned",
+    href: "/workspace",
+    points: ["Entries, exits, notes and tags for each trade", "Stats by day, session and setup", "Win rate, drawdown and expectancy over time"],
+  },
+  {
+    id: "scripts",
+    name: "Your own Pine Script strategies",
+    tagline: "Bring your own code and backtest it here.",
+    status: "planned",
+    href: "/strategy-lab",
+    points: ["Paste a Pine Script strategy or indicator", "Run it on the chart and in the backtester", "Starts with the most-used parts of the language"],
   },
 ];
 
 export const FAQ: { q: string; a: string }[] = [
   {
     q: "Is the market data real?",
-    a: "Yes. The Strategy Lab and dashboard use real spot candles from Binance's public market data, from 15-minute bars to daily. A synthetic data mode is also available, and it is always labelled.",
+    a: "Yes. The Strategy Lab and dashboard use real candles from Binance's public market data, from 15-minute bars to daily. A synthetic data mode is also available, and it is always labelled.",
   },
   {
     q: "Do I need an account to try it?",
@@ -143,23 +81,15 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "How realistic are the backtests?",
-    a: "Trades fill at the next bar's open, so a signal can never use prices it could not have seen. Every fill pays spread, slippage and fees. Crypto spot tests use a 0.1% fee per side, no leverage and no short selling. Backtests are still hypothetical and do not predict future results.",
+    a: "Trades fill at the next bar's open, so a signal can never use prices it could not have seen. Every fill pays spread, slippage and fees: 0.1% per side, no leverage and no short selling on crypto spot. Backtests are still hypothetical and do not predict future results.",
   },
   {
-    q: "Can QuantForge take money from my broker account?",
-    a: "No. Connections can read your account and place or close trades you have authorised. Withdrawals and transfers are not possible, and the code refuses them.",
+    q: "Which markets can I test?",
+    a: "Nine crypto markets today, including BTC, ETH, SOL and gold-backed PAXG. Forex, gold and indices are planned.",
   },
   {
-    q: "Which brokers are supported?",
-    a: "A built-in paper account works today. MetaTrader 5 connects through our bridge Expert Advisor, which is in testing. cTrader, Interactive Brokers, Binance and Bybit are on the roadmap.",
-  },
-  {
-    q: "When can a robot trade live?",
-    a: "Only after it passes the lifecycle: at least 30 trades in backtesting and 14 days of forward testing, then paper trading. A risk engine checks every order, and one emergency stop halts everything.",
-  },
-  {
-    q: "Is the Quantum Lab real quantum computing?",
-    a: "It frames portfolio selection as a QUBO problem, the format quantum annealers use, and solves it with classical methods so results can be compared. No quantum hardware is connected and no quantum advantage is claimed.",
+    q: "Can I use my own Pine Script?",
+    a: "Not yet. Running your own Pine Script strategies is on the way, starting with the most-used parts of the language.",
   },
   {
     q: "What does it cost?",

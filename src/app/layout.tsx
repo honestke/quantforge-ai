@@ -7,7 +7,7 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 
 export const metadata: Metadata = {
   title: { default: "QuantForge AI: backtest on real market history", template: "%s · QuantForge AI" },
-  description: "Build, backtest and forward-test trading strategies on real market data, then run them through your own broker with hard risk limits.",
+  description: "Backtest trading strategies on real market history, with real costs, and keep every result.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -14,14 +14,14 @@ const STEPS = [
   { n: "01", title: "Build", body: "Pick a strategy and set its rules with sliders. No code needed." },
   { n: "02", title: "Backtest", body: "Run it on years of real candles with fees, spread and slippage." },
   { n: "03", title: "Stress-test", body: "Optimise, then walk it forward on data it has never seen." },
-  { n: "04", title: "Go live, carefully", body: "Forward test, paper trade, then trade through your own broker with hard limits." },
+  { n: "04", title: "Keep the record", body: "Save every test to your workspace and reopen it any time." },
 ];
 
 const PRINCIPLES = [
   { title: "Real data, clearly labelled", body: "Real candles by default. Anything synthetic or sample says so on screen." },
   { title: "No look-ahead", body: "Signals fill at the next bar's open, so a backtest can't peek at the future." },
   { title: "Costs included", body: "Every fill pays spread, slippage and fees. No frictionless fantasy curves." },
-  { title: "You keep custody", body: "Your money stays with your broker. Withdrawals are blocked in code." },
+  { title: "Buy-and-hold shown", body: "Every result sits next to simply holding the market, so you know if the strategy adds anything." },
 ];
 
 export default function Home() {
@@ -37,7 +37,7 @@ export default function Home() {
               Prove your strategy on <span className="text-accent">real market history</span> before you risk a cent.
             </h1>
             <p className="mt-5 text-lg text-muted">
-              Build a strategy, backtest it on years of real candles with real costs, stress-test it on unseen data, and only then let it trade through your own broker.
+              Build a strategy, backtest it on years of real candles with real costs, and stress-test it on data it has never seen.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/strategy-lab" className="rounded-md bg-accent px-5 py-3 font-medium text-bg hover:opacity-90">Start backtesting, free</Link>
@@ -61,7 +61,7 @@ export default function Home() {
         </div>
       </div>
 
-      <Section eyebrow="Everything in one place" title="From first idea to live trading" sub="Each module plugs into the next, so a strategy can move from test to trade without changing tools.">
+      <Section eyebrow="Everything in one place" title="Everything you need to test an idea" sub="What works today, and what is coming next.">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.slice(0, 9).map((f) => (
             <Link key={f.id} href={`/features#${f.id}`} className="group rounded-xl border border-line bg-panel p-5 transition hover:border-accent/40">

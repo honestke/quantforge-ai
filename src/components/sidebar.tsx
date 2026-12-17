@@ -5,16 +5,8 @@ import { usePathname } from "next/navigation";
 
 const NAV: { href: string; label: string; status?: "planned" }[] = [
   { href: "/dashboard", label: "Dashboard" },
-  { href: "/workspace", label: "Workspace" },
   { href: "/strategy-lab", label: "Strategy Lab" },
-  { href: "/robots", label: "Robots & Risk" },
-  { href: "/brokers", label: "Connect Broker" },
-  { href: "/news", label: "News & Calendar" },
-  { href: "/copy-trading", label: "Copy Trading" },
-  { href: "/verification", label: "Verification" },
-  { href: "/quantum", label: "Quantum Lab" },
-  { href: "/community", label: "Community", status: "planned" },
-  { href: "/marketplace", label: "Marketplace", status: "planned" },
+  { href: "/workspace", label: "Workspace" },
 ];
 
 export function Sidebar() {
@@ -25,7 +17,7 @@ export function Sidebar() {
         <Link href="/" className="block text-lg font-semibold tracking-tight">
           Quant<span className="text-accent">Forge</span> AI
         </Link>
-        <div className="text-xs text-muted">Quantitative trading ecosystem</div>
+        <div className="text-xs text-muted">Backtest before you trade</div>
       </div>
       <nav className="flex-1 py-3">
         {NAV.map((n) => {

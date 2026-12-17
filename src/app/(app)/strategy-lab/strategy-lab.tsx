@@ -11,11 +11,8 @@ import { gridSearch, walkForward } from "@/lib/backtest/optimize";
 import { STRATEGIES, defaultParams, getStrategy } from "@/lib/backtest/strategies";
 import { BINANCE_INTERVALS, BINANCE_SYMBOLS, type BinanceInterval } from "@/lib/market/binance";
 import { syntheticSeries, type Bar } from "@/lib/market/data";
-import type { NewsRule } from "@/lib/news/calendar";
-import { sampleEvents } from "@/lib/news/sample-events";
 import { SaveBacktest } from "./save-backtest";
 
-const NEWS_RULE: NewsRule = { id: "avoid-high", impacts: ["high"], currencies: [], minutesBefore: 120, minutesAfter: 120, action: "block-entries" };
 const OVERLAY_COLORS = ["#4c8dff", "#e0a43a"];
 
 export type Source = "binance" | "synthetic";
@@ -66,7 +63,6 @@ export function StrategyLab() {
   const query = useSearchParams();
   const [setup, setSetup] = useState<LabSetup>(() => setupFromQuery(query));
   const [seed, setSeed] = useState(11);
-  const [newsFilter, setNewsFilter] = useState(false);
   const [opt, setOpt] = useState<ReturnType<typeof gridSearch> | null>(null);
   const [wf, setWf] = useState<ReturnType<typeof walkForward> | null>(null);
   const [real, setReal] = useState<{ key: string; bars: Bar[]; fetchedAt: number } | null>(null);
@@ -109,9 +105,8 @@ export function StrategyLab() {
       symbol: source === "binance" ? symbol : "EURUSD",
       riskPerTrade: risk / 100,
       takeProfitR: tpR || undefined,
-      news: newsFilter && source === "synthetic" ? { events: sampleEvents(), rules: [NEWS_RULE] } : undefined,
     };
-  }, [bars, source, symbol, risk, tpR, newsFilter]);
+  }, [bars, source, symbol, risk, tpR]);
 
   const result = useMemo(() => (bars && config ? runBacktest(bars, strategy, params, config) : null), [bars, strategy, params, config]);
   const overlays = useMemo(
@@ -192,11 +187,6 @@ export function StrategyLab() {
               <label className="text-muted">Data seed<input type="number" className="w-full mt-1" value={seed} onChange={(e) => setSeed(Number(e.target.value))} /></label>
             )}
           </div>
-          <label className={`mt-3 flex items-center gap-2 text-xs ${source === "binance" ? "opacity-50" : ""}`}>
-            <input type="checkbox" checked={newsFilter && source === "synthetic"} disabled={source === "binance"} onChange={(e) => setNewsFilter(e.target.checked)} />
-            Block entries 2 h either side of high-impact news (sample calendar)
-          </label>
-          {source === "binance" && <p className="mt-1 text-[11px] text-muted">The news filter needs a licensed calendar feed for real data, so it is off for real markets.</p>}
           <div className="mt-4 flex gap-2">
             <button disabled={!bars} className="flex-1 rounded-md bg-accent/20 border border-accent/40 px-2 py-1.5 text-xs text-accent disabled:opacity-40" onClick={() => bars && config && setOpt(gridSearch(bars, strategy, ranges(), config, undefined, params).slice(0, 8))}>
               Optimise
@@ -236,11 +226,6 @@ export function StrategyLab() {
                 <Stat label="Sharpe" value={fmt.num(m.sharpe)} />
                 <Stat label="Exposure" value={fmt.pct(m.exposurePct)} />
               </div>
-              {newsFilter && source === "synthetic" && (
-                <p className="mt-3 text-xs text-muted">
-                  News filter: {result.newsImpact.blockedEntries} entries blocked, {result.newsImpact.reducedEntries} reduced, {result.newsImpact.newsExits} news exits. Blocking news windows does not guarantee better results.
-                </p>
-              )}
             </Card>
           )}
 

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Badge, Card, Notice, PageHeader, Stat, fmt } from "@/components/ui";
 import { EquityChart } from "@/components/equity-chart";
@@ -8,6 +9,8 @@ import { syntheticSeries, type Bar } from "@/lib/market/data";
 import { getBinanceBars } from "@/lib/market/cached";
 import { formatInZone } from "@/lib/news/calendar";
 import { sampleEvents } from "@/lib/news/sample-events";
+
+export const metadata: Metadata = { title: "Dashboard" };
 
 const MODULES = [
   { href: "/strategy-lab", name: "Strategy Lab", desc: "Strategies, backtesting, optimisation, walk-forward", status: "live" },
@@ -55,7 +58,7 @@ export default async function Dashboard() {
       <div className="grid gap-4 lg:grid-cols-3">
         <Card title={real ? "Sample strategy — MA crossover on BTC/USDT, daily" : "Sample strategy — MA crossover (synthetic)"} className="lg:col-span-2" right={<Badge color={real ? "green" : "amber"}>{real ? "Backtested · real data" : "Backtested · synthetic"}</Badge>}>
           <EquityChart points={bt.equity} />
-          <div className="mt-4 grid grid-cols-3 gap-4 sm:grid-cols-7">
+          <div className="mt-4 grid grid-cols-3 gap-4 sm:grid-cols-4 xl:grid-cols-7">
             <Stat label="Net return" value={fmt.pct(m.returnPct)} tone={m.returnPct >= 0 ? "good" : "bad"} />
             <Stat label="Buy & hold" value={fmt.pct(buyHold)} />
             <Stat label="Max drawdown" value={fmt.pct(m.maxDrawdownPct)} tone="warn" />

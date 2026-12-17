@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 
 const NAV: { href: string; label: string; status?: "planned" }[] = [
   { href: "/", label: "Dashboard" },
+  { href: "/workspace", label: "Workspace" },
   { href: "/strategy-lab", label: "Strategy Lab" },
   { href: "/robots", label: "Robots & Risk" },
   { href: "/brokers", label: "Connect Broker" },
@@ -15,6 +16,7 @@ const NAV: { href: string; label: string; status?: "planned" }[] = [
   { href: "/community", label: "Community", status: "planned" },
   { href: "/marketplace", label: "Marketplace", status: "planned" },
   { href: "/pricing", label: "Plans" },
+  { href: "/login", label: "Sign in" },
 ];
 
 export function Sidebar() {

@@ -2,7 +2,7 @@
 
 | Stage | Scope | Status |
 | --- | --- | --- |
-| 1 | Strategy Lab, backtesting, optimisation, walk-forward | **Engine done.** Next: Pine Script import (parser for a supported subset), Python strategies run in a sandboxed worker, real historical data |
+| 1 | Strategy Lab, backtesting, optimisation, walk-forward | **Engine done, real Binance data, candlestick charts, saved backtests.** Next: Pine Script import (parser for a supported subset), Python strategies run in a sandboxed worker, more data sources (stocks/FX from open providers) |
 | 2 | MT5 integration and forward testing | **Bridge EA, bridge service and client built.** Next: compile and verify the EA on a demo account, deploy the bridge on HTTPS, pairing UI backed by accounts, forward-test scheduler |
 | 3 | Paper trading and robot management | Paper broker, risk engine and lifecycle done. Next: persistence, workers, execution logs, notifications |
 | 4 | Community and marketplace | Scoped (see app pages). Needs database, auth, payments and licensing |
@@ -13,7 +13,7 @@
 
 ## Cross-cutting work, next
 
-- Auth and accounts (users, teams, roles)
+- Teams and roles (basic accounts are done, on Supabase)
 - Postgres schema and audit log
 - Billing (plans in `src/lib/plans.ts`)
 - Encrypted secrets storage

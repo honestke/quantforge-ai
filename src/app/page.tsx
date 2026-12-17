@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { Badge, Card, Notice, PageHeader, Stat, fmt } from "@/components/ui";
 import { EquityChart } from "@/components/equity-chart";
-import { runBacktest } from "@/lib/backtest/engine";
+import { costPreset, runBacktest } from "@/lib/backtest/engine";
 import { defaultParams, maCrossover } from "@/lib/backtest/strategies";
 import { INTEGRATIONS } from "@/lib/brokers/capabilities";
-import { syntheticSeries } from "@/lib/market/data";
+import { syntheticSeries, type Bar } from "@/lib/market/data";
+import { getBinanceBars } from "@/lib/market/cached";
 import { formatInZone } from "@/lib/news/calendar";
 import { sampleEvents } from "@/lib/news/sample-events";
 
@@ -21,9 +22,21 @@ const MODULES = [
 
 const STATUS_COLOR = { live: "green", partial: "blue", planned: "amber" } as const;
 
-export default function Dashboard() {
-  const bars = syntheticSeries({ bars: 2000, seed: 11 });
-  const bt = runBacktest(bars, maCrossover, defaultParams(maCrossover), { initialCapital: 10_000 });
+async function sampleBars(): Promise<{ bars: Bar[]; real: boolean }> {
+  try {
+    const { bars } = await getBinanceBars("BTCUSDT", "1d", 1500);
+    if (bars.length > 200) return { bars, real: true };
+  } catch {}
+  return { bars: syntheticSeries({ bars: 2000, seed: 11 }), real: false };
+}
+
+export default async function Dashboard() {
+  const { bars, real } = await sampleBars();
+  const bt = runBacktest(bars, maCrossover, defaultParams(maCrossover), {
+    initialCapital: 10_000,
+    ...(real ? { ...costPreset("crypto-spot", bars[bars.length - 1].close), symbol: "BTCUSDT" } : {}),
+  });
+  const buyHold = (bars[bars.length - 1].close / bars[0].open - 1) * 100;
   const events = sampleEvents()
     .filter((e) => e.impact === "high")
     .slice(0, 5);
@@ -34,14 +47,17 @@ export default function Dashboard() {
       <PageHeader title="Dashboard" sub="One place for your strategies, connected accounts, robots, news and research." />
 
       <Notice>
-        Demo data: the figures below come from a synthetic price series and the QuantForge paper broker. Connect a market-data feed and a broker to see your own.
+        {real
+          ? "The sample strategy below runs on real BTC/USDT daily candles from Binance public data, with spot fees. Calendar events are still samples, and no broker is connected."
+          : "Market data is unavailable right now, so the sample strategy below uses a synthetic series. Calendar events are samples, and no broker is connected."}
       </Notice>
 
       <div className="grid gap-4 lg:grid-cols-3">
-        <Card title="Sample strategy — MA crossover (synthetic EURUSD, H1)" className="lg:col-span-2" right={<Badge color="gray">Backtested</Badge>}>
+        <Card title={real ? "Sample strategy — MA crossover on BTC/USDT, daily" : "Sample strategy — MA crossover (synthetic)"} className="lg:col-span-2" right={<Badge color={real ? "green" : "amber"}>{real ? "Backtested · real data" : "Backtested · synthetic"}</Badge>}>
           <EquityChart points={bt.equity} />
-          <div className="mt-4 grid grid-cols-3 gap-4 sm:grid-cols-6">
+          <div className="mt-4 grid grid-cols-3 gap-4 sm:grid-cols-7">
             <Stat label="Net return" value={fmt.pct(m.returnPct)} tone={m.returnPct >= 0 ? "good" : "bad"} />
+            <Stat label="Buy & hold" value={fmt.pct(buyHold)} />
             <Stat label="Max drawdown" value={fmt.pct(m.maxDrawdownPct)} tone="warn" />
             <Stat label="Trades" value={m.trades} />
             <Stat label="Win rate" value={fmt.pct(m.winRate)} />
@@ -85,7 +101,7 @@ export default function Dashboard() {
         </Card>
         <Card title="Risk warnings">
           <ul className="space-y-1 text-sm text-muted list-disc pl-4">
-            <li>Backtests on synthetic data say nothing about real markets.</li>
+            <li>Backtests are hypothetical; past prices do not predict future ones.</li>
             <li>Sample strategy max drawdown: <span className="num text-warn">{fmt.pct(m.maxDrawdownPct)}</span>.</li>
             <li>No live execution is enabled on this workspace.</li>
           </ul>

@@ -16,6 +16,14 @@ export interface BacktestConfig {
   /** Optional take-profit as a multiple of the stop distance. */
   takeProfitR?: number;
   maxUnits?: number;
+  /** Fee as a fraction of notional, per side (e.g. 0.001 = 0.1%). */
+  feeRate?: number;
+  /** Smallest tradable size; sizes are rounded down to a multiple. Default 1. */
+  unitStep?: number;
+  /** Cap on position notional as a multiple of equity (1 = no leverage). Default: no cap. */
+  maxLeverage?: number;
+  /** Spot markets cannot short: short signals then only close longs. Default true. */
+  allowShort?: boolean;
   news?: { events: EconomicEvent[]; rules: NewsRule[] };
 }
 
@@ -86,7 +94,7 @@ export function runBacktest(
   const close = (price: number, time: number, reason: Trade["exitReason"]) => {
     if (!pos) return;
     const fill = price - pos.side * (halfSpread + cfg.slippage);
-    const pnl = pos.side * (fill - pos.entry) * pos.units - cfg.commissionPerUnit * pos.units;
+    const pnl = pos.side * (fill - pos.entry) * pos.units - cfg.commissionPerUnit * pos.units - (cfg.feeRate ?? 0) * fill * pos.units;
     cash += pnl;
     trades.push({
       side: pos.side,
@@ -112,7 +120,7 @@ export function runBacktest(
       newsImpact.newsExits++;
     }
     if (pos && sig !== null && sig !== pos.side) close(bar.open, bar.time, "signal");
-    if (!pos && (sig === 1 || sig === -1)) {
+    if (!pos && (sig === 1 || (sig === -1 && cfg.allowShort !== false))) {
       if (news && (!news.allowEntry || news.paused)) {
         newsImpact.blockedEntries++;
       } else {
@@ -129,10 +137,12 @@ export function runBacktest(
           newsImpact.reducedEntries++;
         }
         if (cfg.maxUnits) units = Math.min(units, cfg.maxUnits);
-        units = Math.floor(units);
+        const entry: number = bar.open + sig * (halfSpread + cfg.slippage);
+        if (cfg.maxLeverage) units = Math.min(units, (equityNow * cfg.maxLeverage) / (entry * (1 + (cfg.feeRate ?? 0))));
+        const step = cfg.unitStep ?? 1;
+        units = Math.floor(units / step + 1e-9) * step;
         if (units > 0) {
-          const entry: number = bar.open + sig * (halfSpread + cfg.slippage);
-          cash -= cfg.commissionPerUnit * units;
+          cash -= cfg.commissionPerUnit * units + (cfg.feeRate ?? 0) * entry * units;
           pos = { side: sig, units, entry, time: bar.time };
           if (stopDist && stopDist > 0) {
             pos.stop = entry - sig * stopDist;
@@ -203,4 +213,10 @@ export function computeMetrics(
     sharpe: sd === 0 ? 0 : (mean / sd) * Math.sqrt(rets.length),
     exposurePct: (barsInMarket / totalBars) * 100,
   };
+}
+
+/** Cost presets. Crypto spot: 0.1% fee per side, ~1 bp spread, ~2 bp slippage, no leverage, no shorting. */
+export function costPreset(kind: "fx" | "crypto-spot", refPrice: number): Partial<BacktestConfig> {
+  if (kind === "fx") return { spread: 0.0001, slippage: 0.00002, commissionPerUnit: 0.000035, unitStep: 1000, maxLeverage: 30, allowShort: true, feeRate: 0 };
+  return { spread: refPrice * 0.0001, slippage: refPrice * 0.0002, commissionPerUnit: 0, feeRate: 0.001, unitStep: 0.00001, maxLeverage: 1, allowShort: false };
 }

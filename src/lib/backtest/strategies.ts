@@ -22,6 +22,8 @@ export interface StrategyDefinition {
   signals(bars: Bar[], params: Record<string, number>): Signal[];
   /** Rejects parameter combinations that make no sense (used by the optimiser). */
   isValid?(params: Record<string, number>): boolean;
+  /** Indicator lines to draw on the price chart. */
+  overlays?(bars: Bar[], params: Record<string, number>): { name: string; values: number[] }[];
   /** Optional per-bar stop distance in price units. */
   stopDistance?(bars: Bar[], params: Record<string, number>): number[];
 }
@@ -53,6 +55,10 @@ export const maCrossover: StrategyDefinition = {
     });
   },
   isValid: (p) => p.fast < p.slow,
+  overlays: (bars, p) => [
+    { name: "EMA " + p.fast, values: ema(closes(bars), p.fast) },
+    { name: "SMA " + p.slow, values: sma(closes(bars), p.slow) },
+  ],
   stopDistance: atrStops,
 };
 
@@ -104,6 +110,11 @@ export const breakout: StrategyDefinition = {
       else if (pos === -1 && b.close > Math.max(...ex.map((x) => x.high))) pos = 0;
       return pos;
     });
+  },
+  overlays: (bars, p) => {
+    const hi = bars.map((_, i) => (i < p.entry ? NaN : Math.max(...bars.slice(i - p.entry, i).map((x) => x.high))));
+    const lo = bars.map((_, i) => (i < p.entry ? NaN : Math.min(...bars.slice(i - p.entry, i).map((x) => x.low))));
+    return [{ name: "High " + p.entry, values: hi }, { name: "Low " + p.entry, values: lo }];
   },
   stopDistance: atrStops,
 };

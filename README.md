@@ -8,8 +8,10 @@ A unified quantitative trading platform. Traders write a strategy, backtest it, 
 
 | Module | Status | Where |
 | --- | --- | --- |
-| Strategy Lab: three strategies, parameter controls | Working | `src/app/strategy-lab`, `src/lib/backtest/strategies.ts` |
-| Backtesting engine: next-bar fills, spread, slippage, commission, ATR stops, take-profit | Working | `src/lib/backtest/engine.ts` |
+| Real market data: Binance public spot candles (9 markets, 15m–1d, up to 5,000 bars), cached | Working | `src/lib/market/binance.ts`, `/api/market/klines` |
+| Strategy Lab: real or synthetic data, candlestick chart with trade markers and indicators, buy-and-hold benchmark | Working | `src/app/strategy-lab`, `src/components/candle-chart.tsx` |
+| Accounts and saved backtests (Supabase, row-level security) | Working once a Supabase project is configured | [docs/ACCOUNTS.md](docs/ACCOUNTS.md) |
+| Backtesting engine: next-bar fills, spread, slippage, commission or % fees, ATR stops, take-profit, lot steps, leverage cap, long-only spot | Working | `src/lib/backtest/engine.ts` |
 | Grid optimisation (risk-adjusted objective) and walk-forward analysis | Working | `src/lib/backtest/optimize.ts` |
 | Pre-trade risk engine: daily loss, drawdown, risk per trade, size, open positions, instruments, sessions, kill switch | Working | `src/lib/risk/engine.ts` |
 | Deployment lifecycle: draft → backtest → forward test → paper → live, explicit authorisation, emergency stop | Working | `src/lib/execution/deployment.ts` |
@@ -23,7 +25,7 @@ A unified quantitative trading platform. Traders write a strategy, backtest it, 
 | Quantum Lab: QUBO portfolio selection; exact, greedy and simulated-annealing solvers | Working, classical hardware only | `src/lib/quantum/portfolio.ts` |
 | Community, Marketplace, AI news assistant, billing, accounts | Planned | [docs/ROADMAP.md](docs/ROADMAP.md) |
 
-All market data in the app is **synthetic** (seeded random walk) and all calendar events are **samples**. The UI labels them that way. Licensed data feeds come next.
+Prices in the Strategy Lab and on the dashboard are **real** (Binance public market data, no key needed). The synthetic series is still available as a labelled demo mode. Calendar events are still **samples**, and the UI labels them that way.
 
 ## Run it
 
@@ -38,9 +40,16 @@ npm run build
 
 Built with Next.js 16 (App Router, Cache Components), React 19, TypeScript and Tailwind CSS 4.
 
+## Open-source components and data
+
+- [TradingView Lightweight Charts](https://github.com/tradingview/lightweight-charts): Apache-2.0. The TradingView attribution logo stays visible on charts, as the licence asks.
+- [Supabase](https://github.com/supabase/supabase): Apache-2.0, Postgres-based auth and storage (optional).
+- Market data: [Binance public market data API](https://developers.binance.com/docs/binance-spot-api-docs/rest-api) (`data-api.binance.vision`), credited in the UI.
+
 ## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md)
+- [Accounts and saved work](docs/ACCOUNTS.md)
 - [Broker capability matrix](docs/CAPABILITIES.md)
 - [MT5 bridge design](docs/MT5_BRIDGE.md)
 - [Compliance and safety principles](docs/COMPLIANCE.md)

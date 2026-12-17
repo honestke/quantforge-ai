@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { PageHeader } from "@/components/ui";
 import { StrategyLab } from "./strategy-lab";
 
@@ -9,9 +10,11 @@ export default function Page() {
     <>
       <PageHeader
         title="Strategy Lab"
-        sub="Pick a strategy, tune its parameters and backtest with spread, slippage and commission. Signals fill at the next bar's open, so there is no look-ahead."
+        sub="Backtest on real market data with fees, spread and slippage. Signals fill at the next bar's open, so there is no look-ahead."
       />
-      <StrategyLab />
+      <Suspense fallback={<div className="text-sm text-muted">Loading lab…</div>}>
+        <StrategyLab />
+      </Suspense>
     </>
   );
 }
